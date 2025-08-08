@@ -1,0 +1,93 @@
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean exit = false;
+
+        while (!exit) {
+            System.out.println("\nВыберите задачу для выполнения:");
+            System.out.println("1 - Работа с двумя целыми числами");
+            System.out.println("2 - Сравнение двух строк");
+            System.out.println("3 - Вывод всех чётных чисел из массива");
+            System.out.println("0 - Выход");
+            System.out.print("Введите номер задачи: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // очистка буфера
+
+            switch (choice) {
+                case 1:
+                    taskNumberOperations(scanner);
+                    break;
+                case 2:
+                    taskStringComparison(scanner);
+                    break;
+                case 3:
+                    taskPrintEvenNumbers();
+                    break;
+                case 0:
+                    exit = true;
+                    System.out.println("Завершение программы.");
+                    break;
+                default:
+                    System.out.println("Некорректный выбор. Попробуйте снова.");
+            }
+        }
+
+        scanner.close();
+    }
+
+    // Задача 1: сравнение и арифметические операции с числами
+    private static void taskNumberOperations(Scanner scanner) {
+        System.out.print("Введите число a: ");
+        int a = scanner.nextInt();
+
+        System.out.print("Введите число b: ");
+        int b = scanner.nextInt();
+
+        // сравнение
+        if (a > b) {
+            System.out.println("a > b");
+        } else if (a < b) {
+            System.out.println("a < b");
+        } else {
+            System.out.println("a = b");
+        }
+
+        // арифметические операции
+        System.out.println("Сложение: " + (a + b));
+        System.out.println("Вычитание: " + (a - b));
+        if (b != 0) {
+            System.out.println("Деление: " + ((double)a / b));
+        } else {
+            System.out.println("Деление на ноль невозможно");
+        }
+        System.out.println("Умножение: " + (a * b));
+    }
+
+    // Задача 2: сравнение строк
+    private static void taskStringComparison(Scanner scanner) {
+        System.out.print("Введите строку a: ");
+        String a = scanner.nextLine();
+
+        System.out.print("Введите строку b: ");
+        String b = scanner.nextLine();
+
+        if (a.equals(b)) {
+            System.out.println("Строки идентичны");
+        } else {
+            System.out.println("Строки неидентичны");
+        }
+    }
+
+    // Задача 3: вывод четных чисел из массива
+    private static void taskPrintEvenNumbers() {
+        int[] array = {1,2,3,4,5,6,7,8,9,10};
+        System.out.println("Четные числа в массиве:");
+        for (int num : array) {
+            if (num % 2 == 0) {
+                System.out.println(num);
+            }
+        }
+    }
+}
